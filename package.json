@@ -1,0 +1,52 @@
+{
+  "name": "@cheruvian/stampy",
+  "version": "0.1.0",
+  "description": "Stamp TypeScript logs with compile-time source locations",
+  "homepage": "https://github.com/cheruvian/stampy#readme",
+  "bugs": {
+    "url": "https://github.com/cheruvian/stampy/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cheruvian/stampy.git"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./transform": {
+      "types": "./dist/transform.d.ts",
+      "import": "./dist/transform.js"
+    }
+  },
+  "bin": {
+    "stampy": "./dist/cli.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "npm run build && node --test test/*.test.js",
+    "example": "npm run build && node dist/cli.js -p example/tsconfig.json --console && node example/dist/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "typescript": ">=5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "MIT"
+}
